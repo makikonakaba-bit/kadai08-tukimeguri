@@ -1,6 +1,7 @@
 <?php
 // 部品4の後半：直した内容で、DB の夢を書きかえる係（画面は持たない）
 require_once 'functions.php';
+$user_id = require_login();
 
 // ① 届いたものを受け取る
 $id   = (int)($_POST['id'] ?? 0);

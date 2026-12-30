@@ -1,6 +1,7 @@
 <?php
 // 部品4の前半：夢を1つ、直せる形で出す画面
 require_once 'functions.php';
+$user_id = require_login();
 
 // ① URL の ?id=2 から、夢の番号を受け取る
 $id = (int)($_GET['id'] ?? 0);

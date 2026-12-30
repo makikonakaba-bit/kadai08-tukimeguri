@@ -1,6 +1,7 @@
 <?php
 // 部品2の後半：届いた夢を DB に入れる係（画面は持たない）
 require_once 'functions.php';
+$user_id = require_login();
 
 // ① 届いたものを受け取る（かっこの中は、index.php の name と同じ名前）
 $date = $_POST['dream_date'] ?? '';

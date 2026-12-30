@@ -1,6 +1,7 @@
 <?php
 // 部品2の前半：夢を書く画面
 require_once 'functions.php';
+$user_id = require_login();
 ?>
 <!DOCTYPE html>
 <html lang="ja">

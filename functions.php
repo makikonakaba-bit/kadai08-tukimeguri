@@ -15,3 +15,13 @@ function db_conn() {
   $db = 'mysql:dbname=' . $db_name . ';charset=utf8mb4;host=' . $db_host;
   return new PDO($db, $db_user, $db_pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 }
+
+// ③ 番号札を確かめる（ない人は、ログインの画面へ）
+function require_login() {
+  session_start();
+  if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit();
+  }
+  return $_SESSION['user_id'];
+}

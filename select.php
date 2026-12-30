@@ -1,6 +1,7 @@
 <?php
 // 部品3：残した夢を読み返す画面
 require_once 'functions.php';
+$user_id = require_login();
 
 // ① DB につなぐ
 $pdo = db_conn();
