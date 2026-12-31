@@ -19,6 +19,12 @@ if ($dream === false) {
   header('Location: select.php');
   exit();
 }
+// 気持ちの一覧と、この夢に付いている気持ちの番号
+$feelings = $pdo->query('SELECT id, name FROM feelings ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$stmt = $pdo->prepare('SELECT feeling_id FROM dream_feelings WHERE dream_id = :id');
+$stmt->bindValue(':id', $id, PDO::PARAM_INT);
+$stmt->execute();
+$checked = $stmt->fetchAll(PDO::FETCH_COLUMN);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -36,6 +42,11 @@ if ($dream === false) {
     <p>
       <label for="body">夢</label><br>
       <textarea id="body" name="body" rows="8" cols="40" required><?= h($dream['body']) ?></textarea>
+    </p>
+        <p>夢の中の気持ち<br>
+      <?php foreach ($feelings as $f): ?>
+        <label><input type="checkbox" name="feelings[]" value="<?= h($f['id']) ?>"<?= in_array($f['id'], $checked) ? ' checked' : '' ?>><?= h($f['name']) ?></label>
+      <?php endforeach; ?>
     </p>
     <button type="submit">直した内容で残す</button>
   </form>

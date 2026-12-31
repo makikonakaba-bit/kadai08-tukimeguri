@@ -25,6 +25,15 @@ $stmt->bindValue(':dream_date', $date, PDO::PARAM_STR);
 $stmt->bindValue(':body',       $body, PDO::PARAM_STR);
 $stmt->execute();
 
+// 選んだ気持ちの数だけ、夢と気持ちをつなぐ
+$dream_id = $pdo->lastInsertId();
+$stmt = $pdo->prepare('INSERT INTO dream_feelings (dream_id, feeling_id) VALUES (:dream_id, :feeling_id)');
+foreach ($_POST['feelings'] ?? [] as $feeling_id) {
+  $stmt->bindValue(':dream_id',   $dream_id,   PDO::PARAM_INT);
+  $stmt->bindValue(':feeling_id', $feeling_id, PDO::PARAM_INT);
+  $stmt->execute();
+}
+
 // ⑤ 読み返す画面へ移る
 header('Location: select.php');
 exit();

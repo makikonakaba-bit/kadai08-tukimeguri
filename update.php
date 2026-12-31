@@ -15,6 +15,15 @@ if ($id === 0 || $date === '' || $body === '') {
 
 // ③ その番号の夢だけを書きかえる
 $pdo = db_conn();
+// 自分の夢でなければ、一覧へ戻す
+$stmt = $pdo->prepare('SELECT id FROM dreams WHERE id = :id AND user_id = :user_id');
+$stmt->bindValue(':id', $id, PDO::PARAM_INT);
+$stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
+$stmt->execute();
+if ($stmt->fetch() === false) {
+  header('Location: select.php');
+  exit();
+}
 $stmt = $pdo->prepare('UPDATE dreams SET dream_date = :dream_date, body = :body WHERE id = :id AND user_id = :user_id');
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
@@ -22,6 +31,18 @@ $stmt->bindValue(':dream_date', $date, PDO::PARAM_STR);
 $stmt->bindValue(':body',       $body, PDO::PARAM_STR);
 $stmt->bindValue(':id',         $id,   PDO::PARAM_INT);
 $stmt->execute();
+
+// 前の気持ちを全部はずして、選ばれた分だけつなぎなおす
+$stmt = $pdo->prepare('DELETE FROM dream_feelings WHERE dream_id = :id');
+$stmt->bindValue(':id', $id, PDO::PARAM_INT);
+$stmt->execute();
+
+$stmt = $pdo->prepare('INSERT INTO dream_feelings (dream_id, feeling_id) VALUES (:id, :feeling_id)');
+foreach ($_POST['feelings'] ?? [] as $feeling_id) {
+  $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+  $stmt->bindValue(':feeling_id', $feeling_id, PDO::PARAM_INT);
+  $stmt->execute();
+}
 
 // ④ 読み返す画面へ移る
 header('Location: select.php');
