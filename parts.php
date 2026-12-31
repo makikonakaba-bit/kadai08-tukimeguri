@@ -34,6 +34,7 @@ function words_picker($words, $field, $checked = []) {
     if ($n['category'] === null && !$on) continue;      // 前の言葉は、付いている夢でだけ出す
     $groups[$n['category'] ?? '前にえらんだ言葉'][] = $n + ['on' => $on];
   }
+  echo '<div class="words">';
   foreach ($groups as $category => $list):
 ?>
     <details<?= in_array(true, array_column($list, 'on')) ? ' open' : '' ?>>
@@ -44,6 +45,7 @@ function words_picker($words, $field, $checked = []) {
     </details>
 <?php
   endforeach;
+  echo '</div>';
 }
 
 function page_bottom() {
