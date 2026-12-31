@@ -1,6 +1,7 @@
 <?php
 // 部品3：残した夢を読み返す画面
 require_once 'functions.php';
+require_once 'parts.php';
 $user_id = require_login();
 
 // ① DB につなぐ
@@ -22,11 +23,7 @@ $stmt->execute();
 // ③ 全部の行を、配列で受け取る
 $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
-<!DOCTYPE html>
-<html lang="ja">
-<head><meta charset="UTF-8"><title>夢を読み返す</title></head>
-<body>
-  <h1>夢を読み返す</h1>
+<?php page_top('夢を読み返す'); ?>
   <p><a href="index.php">夢を書く</a></p>
   <p><a href="logout.php">ログアウト</a></p>
 
@@ -47,5 +44,5 @@ $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
       　　</form>
     </article>
   <?php endforeach; ?>
-</body>
-</html>
+<?php page_bottom(); ?>
+

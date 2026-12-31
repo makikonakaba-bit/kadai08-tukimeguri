@@ -1,0 +1,68 @@
+/* 全体：夜の色 */
+body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  background: #12283f;
+  color: #f8f4ee;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.8;
+}
+
+/* リンク：月の色 */
+a { color: #fcf1df; }
+
+/* 書く欄 */
+textarea, input[type="date"], input[type="text"], input[type="password"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  color: #f8f4ee;
+  background: #0f2338;
+  border: 1px solid #557b9c;
+  border-radius: 14px;
+  color-scheme: dark;
+}
+
+/* ボタン：満月の色 */
+button {
+  padding: 10px 24px;
+  font-size: 16px;
+  color: #0f2338;
+  background: #fcf1df;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+}
+/* 空と海 */
+.sky {
+  box-sizing: border-box;
+  min-height: 320px;
+  margin: -24px calc(50% - 50vw) 32px;
+  padding: 40px max(16px, calc(50vw - 320px));
+  background:
+    linear-gradient(transparent 80%, #12283f),
+    url(img/sea.jpg) 30% 100% / 100% 84px no-repeat,
+    url(img/sky.jpg) 30% 100% / cover;
+}
+.brand {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 40px;
+  line-height: 1.3;
+  text-shadow: 0 0 14px #102848;
+}
+body { overflow-x: clip; }
+
+/* 月 */
+.sky { position: relative; }
+.moon {
+  position: absolute;
+  top: 32px;
+  right: max(16px, calc(50vw - 320px));
+  width: 160px;
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgb(252 243 227 / .2);
+}
+.moon > circle { fill: rgb(16 38 70 / .4); }

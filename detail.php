@@ -1,6 +1,7 @@
 <?php
 // 部品4の前半：夢を1つ、直せる形で出す画面
 require_once 'functions.php';
+require_once 'parts.php';
 $user_id = require_login();
 
 // ① URL の ?id=2 から、夢の番号を受け取る
@@ -26,11 +27,7 @@ $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
 $checked = $stmt->fetchAll(PDO::FETCH_COLUMN);
 ?>
-<!DOCTYPE html>
-<html lang="ja">
-<head><meta charset="UTF-8"><title>夢を直す</title></head>
-<body>
-  <h1>夢を直す</h1>
+<?php page_top('夢を直す'); ?>
 
   <form method="POST" action="update.php">
     <!-- ④ どの夢を直すのか、番号も一緒に送る（画面には見えない） -->
@@ -51,5 +48,4 @@ $checked = $stmt->fetchAll(PDO::FETCH_COLUMN);
     <button type="submit">直した内容で残す</button>
   </form>
   <p><a href="select.php">直さずにもどる</a></p>
-</body>
-</html>
+<?php page_bottom(); ?>
