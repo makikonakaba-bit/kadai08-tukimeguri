@@ -120,3 +120,12 @@ textarea, article h2 + p, article > p:only-child {
   font-family: "Klee One", "YuKyokasho", "UD Digi Kyokasho N-R", serif;
   font-size: 18px;
 }
+
+/* 気持ちとニーズの分類：押すと開く。えらんだ言葉があれば、丸いしるしが付く */
+details { margin: 8px 0; border-bottom: 1px solid #2b4a67; }
+summary { padding: 8px 4px; cursor: pointer; }
+details[open] { padding-bottom: 12px; }
+details:has(:checked) > summary { color: #fcf1df; font-weight: bold; }
+details:has(:checked) > summary::after { content: " ●"; font-size: 12px; }
+details + button { margin-top: 24px; }
+details + p { margin-top: 36px; }

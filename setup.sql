@@ -24,12 +24,24 @@ CREATE TABLE renshu_dreams (
 -- ③ 気持ちの一覧と、夢につなぐ表
 CREATE TABLE renshu_feelings (
   id   INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(20) NOT NULL UNIQUE
+  name VARCHAR(20) NOT NULL UNIQUE,
+  category VARCHAR(20) NULL,                 -- 分類の名前
+  sort     INT         NULL                  -- 並び順
 ) DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO renshu_feelings (name) VALUES
-  ('うれしい'), ('ほっとする'), ('なつかしい'), ('ふしぎ'), ('わくわく'), ('さみしい'),
-  ('かなしい'), ('不安'), ('こわい'), ('怒り'), ('焦り'), ('恥ずかしい');
+INSERT INTO renshu_feelings (name, category, sort) VALUES
+  ('うれしい', '気持ち', 1),
+  ('ほっとする', '気持ち', 2),
+  ('なつかしい', '気持ち', 3),
+  ('ふしぎ', '気持ち', 4),
+  ('わくわく', '気持ち', 5),
+  ('さみしい', '気持ち', 6),
+  ('かなしい', '気持ち', 7),
+  ('不安', '気持ち', 8),
+  ('こわい', '気持ち', 9),
+  ('怒り', '気持ち', 10),
+  ('焦り', '気持ち', 11),
+  ('恥ずかしい', '気持ち', 12);
 
 CREATE TABLE renshu_dream_feelings (
   dream_id   INT NOT NULL,
@@ -42,12 +54,24 @@ CREATE TABLE renshu_dream_feelings (
 -- ④ 大切にしたかったこと（ニーズ）の一覧と、夢につなぐ表
 CREATE TABLE renshu_needs (
   id   INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(20) NOT NULL UNIQUE
+  name VARCHAR(20) NOT NULL UNIQUE,
+  category VARCHAR(20) NULL,                 -- 分類の名前
+  sort     INT         NULL                  -- 並び順
 ) DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO renshu_needs (name) VALUES
-  ('安心'), ('つながり'), ('愛情'), ('信頼'), ('わかってもらうこと'), ('自由'),
-  ('休むこと'), ('遊び'), ('成長'), ('表現すること'), ('役に立つこと'), ('自分らしさ');
+INSERT INTO renshu_needs (name, category, sort) VALUES
+  ('安心', 'ニーズ', 1),
+  ('つながり', 'ニーズ', 2),
+  ('愛情', 'ニーズ', 3),
+  ('信頼', 'ニーズ', 4),
+  ('わかってもらうこと', 'ニーズ', 5),
+  ('自由', 'ニーズ', 6),
+  ('休むこと', 'ニーズ', 7),
+  ('遊び', 'ニーズ', 8),
+  ('成長', 'ニーズ', 9),
+  ('表現すること', 'ニーズ', 10),
+  ('役に立つこと', 'ニーズ', 11),
+  ('自分らしさ', 'ニーズ', 12);
 
 CREATE TABLE renshu_dream_needs (
   dream_id INT NOT NULL,

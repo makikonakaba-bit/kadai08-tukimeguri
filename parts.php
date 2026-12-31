@@ -26,6 +26,26 @@ function page_top($title) {
 <?php
 }
 
+// 気持ちやニーズを、分類ごとに開いてえらぶ欄（$field は送るときの名前、$checked は、もう付いている言葉の番号）
+function words_picker($words, $field, $checked = []) {
+  $groups = [];
+  foreach ($words as $n) {
+    $on = in_array($n['id'], $checked);
+    if ($n['category'] === null && !$on) continue;      // 前の言葉は、付いている夢でだけ出す
+    $groups[$n['category'] ?? '前にえらんだ言葉'][] = $n + ['on' => $on];
+  }
+  foreach ($groups as $category => $list):
+?>
+    <details<?= in_array(true, array_column($list, 'on')) ? ' open' : '' ?>>
+      <summary><?= h($category) ?></summary>
+      <?php foreach ($list as $n): ?>
+        <label><input type="checkbox" name="<?= h($field) ?>[]" value="<?= h($n['id']) ?>"<?= $n['on'] ? ' checked' : '' ?>><?= h($n['name']) ?></label>
+      <?php endforeach; ?>
+    </details>
+<?php
+  endforeach;
+}
+
 function page_bottom() {
 ?>
 </body>

@@ -21,14 +21,14 @@ if ($dream === false) {
   exit();
 }
 // 気持ちの一覧と、この夢に付いている気持ちの番号
-$feelings = $pdo->query('SELECT id, name FROM renshu_feelings ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$feelings = $pdo->query('SELECT id, name, category FROM renshu_feelings ORDER BY sort, id')->fetchAll(PDO::FETCH_ASSOC);
 $stmt = $pdo->prepare('SELECT feeling_id FROM renshu_dream_feelings WHERE dream_id = :id');
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
 $checked = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
 // ニーズの一覧と、この夢に付いているニーズの番号
-$needs = $pdo->query('SELECT id, name FROM renshu_needs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$needs = $pdo->query('SELECT id, name, category FROM renshu_needs ORDER BY sort, id')->fetchAll(PDO::FETCH_ASSOC);
 $stmt = $pdo->prepare('SELECT need_id FROM renshu_dream_needs WHERE dream_id = :id');
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
@@ -47,17 +47,11 @@ $checked_needs = $stmt->fetchAll(PDO::FETCH_COLUMN);
       <label for="body">夢</label><br>
       <textarea id="body" name="body" rows="8" cols="40" required><?= h($dream['body']) ?></textarea>
     </p>
-        <p>夢の中の気持ち<br>
-      <?php foreach ($feelings as $f): ?>
-        <label><input type="checkbox" name="feelings[]" value="<?= h($f['id']) ?>"<?= in_array($f['id'], $checked) ? ' checked' : '' ?>><?= h($f['name']) ?></label>
-      <?php endforeach; ?>
-    </p>
+    <p>夢の中の気持ち（分類を押すと、言葉が開きます）</p>
+    <?php words_picker($feelings, 'feelings', $checked) ?>
   
-    <p>大切にしたかったこと<br>
-      <?php foreach ($needs as $n): ?>
-        <label><input type="checkbox" name="needs[]" value="<?= h($n['id']) ?>"<?= in_array($n['id'], $checked_needs) ? ' checked' : '' ?>><?= h($n['name']) ?></label>
-      <?php endforeach; ?>
-    </p>
+    <p>大切にしたかったこと（分類を押すと、言葉が開きます）</p>
+    <?php words_picker($needs, 'needs', $checked_needs) ?>
       <button type="submit">直した内容で残す</button>
   </form>
   <p><a href="select.php">直さずにもどる</a></p>

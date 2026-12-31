@@ -1,2 +1,4 @@
 config.php
 ai_key.php
+needs_words.sql
+feelings_words.sql
