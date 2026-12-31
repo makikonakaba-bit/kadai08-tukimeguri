@@ -9,10 +9,14 @@ $pdo = db_conn();
 
 // ② 夢を、新しい日付から順にたのむ（同じ日なら、あとに書いたものが先）
 $stmt = $pdo->prepare(
-  "SELECT d.*, GROUP_CONCAT(f.name ORDER BY f.id SEPARATOR '、') AS feelings  -- いくつかある気持ちを1つにまとめる
+   "SELECT d.*,
+          GROUP_CONCAT(DISTINCT f.name ORDER BY f.id SEPARATOR '、') AS feelings,
+          GROUP_CONCAT(DISTINCT n.name ORDER BY n.id SEPARATOR '、') AS needs
    FROM dreams d
    LEFT JOIN dream_feelings df ON df.dream_id = d.id
    LEFT JOIN feelings f ON f.id = df.feeling_id
+   LEFT JOIN dream_needs dn ON dn.dream_id = d.id
+   LEFT JOIN needs n ON n.id = dn.need_id
    WHERE d.user_id = :user_id
    GROUP BY d.id
    ORDER BY d.dream_date DESC, d.id DESC"
@@ -37,9 +41,12 @@ $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
       <h2><?= h(date('Y年n月j日', strtotime($dream['dream_date']))) ?></h2>
       <p><?= nl2br(h($dream['body'])) ?></p>
             <p>気持ち：<?= h($dream['feelings'] ?? 'なし') ?></p>
+            <p>大切にしたかったこと：<?= h($dream['needs'] ?? 'なし') ?></p>
             <p><a href="detail.php?id=<?= h($dream['id']) ?>">直す</a></p>
       <form method="POST" action="delete.php" onsubmit="return confirm('この夢を消しますか？')">
         <input type="hidden" name="id" value="<?= h($dream['id']) ?>">
+       
+        
         <button type="submit">消す</button>
       </form>
     </article>

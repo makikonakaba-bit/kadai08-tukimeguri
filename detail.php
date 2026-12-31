@@ -26,6 +26,13 @@ $stmt = $pdo->prepare('SELECT feeling_id FROM dream_feelings WHERE dream_id = :i
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
 $checked = $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+// ニーズの一覧と、この夢に付いているニーズの番号
+$needs = $pdo->query('SELECT id, name FROM needs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$stmt = $pdo->prepare('SELECT need_id FROM dream_needs WHERE dream_id = :id');
+$stmt->bindValue(':id', $id, PDO::PARAM_INT);
+$stmt->execute();
+$checked_needs = $stmt->fetchAll(PDO::FETCH_COLUMN);
 ?>
 <?php page_top('夢を直す'); ?>
 
@@ -45,7 +52,13 @@ $checked = $stmt->fetchAll(PDO::FETCH_COLUMN);
         <label><input type="checkbox" name="feelings[]" value="<?= h($f['id']) ?>"<?= in_array($f['id'], $checked) ? ' checked' : '' ?>><?= h($f['name']) ?></label>
       <?php endforeach; ?>
     </p>
-    <button type="submit">直した内容で残す</button>
+  
+    <p>大切にしたかったこと<br>
+      <?php foreach ($needs as $n): ?>
+        <label><input type="checkbox" name="needs[]" value="<?= h($n['id']) ?>"<?= in_array($n['id'], $checked_needs) ? ' checked' : '' ?>><?= h($n['name']) ?></label>
+      <?php endforeach; ?>
+    </p>
+      <button type="submit">直した内容で残す</button>
   </form>
   <p><a href="select.php">直さずにもどる</a></p>
 <?php page_bottom(); ?>

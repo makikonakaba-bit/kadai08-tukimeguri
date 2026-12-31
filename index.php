@@ -4,6 +4,7 @@ require_once 'functions.php';
 require_once 'parts.php';
 $user_id = require_login();
 $feelings = db_conn()->query('SELECT id, name FROM feelings ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$needs = db_conn()->query('SELECT id, name FROM needs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <?php page_top('今朝の夢'); ?>
   <p><a href="select.php">夢を読み返す</a></p>
@@ -23,6 +24,11 @@ $feelings = db_conn()->query('SELECT id, name FROM feelings ORDER BY id')->fetch
     <p>夢の中の気持ち<br>
       <?php foreach ($feelings as $f): ?>
         <label><input type="checkbox" name="feelings[]" value="<?= h($f['id']) ?>"><?= h($f['name']) ?></label>
+      <?php endforeach; ?>
+    </p>
+        <p>大切にしたかったこと<br>
+      <?php foreach ($needs as $n): ?>
+        <label><input type="checkbox" name="needs[]" value="<?= h($n['id']) ?>"><?= h($n['name']) ?></label>
       <?php endforeach; ?>
     </p>
     <button type="submit">夢を保存</button>

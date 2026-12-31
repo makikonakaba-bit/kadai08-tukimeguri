@@ -33,7 +33,13 @@ foreach ($_POST['feelings'] ?? [] as $feeling_id) {
   $stmt->bindValue(':feeling_id', $feeling_id, PDO::PARAM_INT);
   $stmt->execute();
 }
-
+// 選んだニーズも、同じようにつなぐ
+$stmt = $pdo->prepare('INSERT INTO dream_needs (dream_id, need_id) VALUES (:dream_id, :need_id)');
+foreach ($_POST['needs'] ?? [] as $need_id) {
+  $stmt->bindValue(':dream_id', $dream_id, PDO::PARAM_INT);
+  $stmt->bindValue(':need_id',  $need_id,  PDO::PARAM_INT);
+  $stmt->execute();
+}
 // ⑤ 読み返す画面へ移る
 header('Location: select.php');
 exit();

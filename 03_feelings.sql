@@ -5,7 +5,7 @@ CREATE TABLE yume_renshu.feelings (
 ) DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO yume_renshu.feelings (name) VALUES
-  ('うれしい'), ('安心'), ('なつかしい'), ('ふしぎ'), ('わくわく'), ('さみしい'),
+  ('うれしい'), ('ほっとする'), ('なつかしい'), ('ふしぎ'), ('わくわく'), ('さみしい'),
   ('かなしい'), ('不安'), ('こわい'), ('怒り'), ('焦り'), ('恥ずかしい');
 
 CREATE TABLE yume_renshu.dream_feelings (

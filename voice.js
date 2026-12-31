@@ -23,7 +23,7 @@ if (Speech) {
   };
   mic.onend = function () {
     listening = false;
-    button.textContent = '声で書く';
+    button.textContent = '音声入力';
     button.classList.remove('on');
     hearing.textContent = '';
   };

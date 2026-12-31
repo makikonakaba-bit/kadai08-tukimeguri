@@ -44,6 +44,17 @@ foreach ($_POST['feelings'] ?? [] as $feeling_id) {
   $stmt->execute();
 }
 
+// ニーズも、同じようにつなぎなおす
+$stmt = $pdo->prepare('DELETE FROM dream_needs WHERE dream_id = :id');
+$stmt->bindValue(':id', $id, PDO::PARAM_INT);
+$stmt->execute();
+
+$stmt = $pdo->prepare('INSERT INTO dream_needs (dream_id, need_id) VALUES (:id, :need_id)');
+foreach ($_POST['needs'] ?? [] as $need_id) {
+  $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+  $stmt->bindValue(':need_id', $need_id, PDO::PARAM_INT);
+  $stmt->execute();
+}
 // ④ 読み返す画面へ移る
 header('Location: select.php');
 exit();
