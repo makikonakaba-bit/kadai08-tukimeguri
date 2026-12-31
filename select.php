@@ -44,7 +44,8 @@ $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <p>大切にしたかったこと：<?= h($dream['needs'] ?? 'なし') ?></p>
                        <?php if (($dream['own'] ?? '') !== ''): ?><p>ふりかえって：<?= nl2br(h($dream['own'])) ?></p><?php endif; ?>
             <p><a href="detail.php?id=<?= h($dream['id']) ?>">直す</a></p>
-                        <form method="POST" action="ask.php" onsubmit="const b = this.querySelector('button'); b.textContent = '読んでいます…'; b.disabled = true;">
+                                    <?php if ($dream['reading'] !== null): ?><p><a href="reflect.php?id=<?= h($dream['id']) ?>">ふりかえりを読む</a></p><?php endif; ?>
+            <form method="POST" action="ask.php" onsubmit="const b = this.querySelector('button'); b.textContent = '読んでいます…'; b.disabled = true;">
         <input type="hidden" name="id" value="<?= h($dream['id']) ?>">
         <button type="submit">ふりかえる</button>
       </form>
