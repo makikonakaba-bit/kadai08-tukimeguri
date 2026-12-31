@@ -3,11 +3,14 @@
 require_once 'functions.php';
 $user_id = require_login();
 
+
 // ① DB につなぐ
 $pdo = db_conn();
 
 // ② 夢を、新しい日付から順にたのむ（同じ日なら、あとに書いたものが先）
-$stmt = $pdo->query('SELECT * FROM dreams ORDER BY dream_date DESC, id DESC');
+$stmt = $pdo->prepare('SELECT * FROM dreams WHERE user_id = :user_id ORDER BY dream_date DESC, id DESC');
+$stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
+$stmt->execute();
 
 // ③ 全部の行を、配列で受け取る
 $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -18,6 +21,7 @@ $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <body>
   <h1>夢を読み返す</h1>
   <p><a href="index.php">夢を書く</a></p>
+  <p><a href="logout.php">ログアウト</a></p>
 
   <?php if ($dreams === []): ?>
     <p>まだ夢がありません。</p>

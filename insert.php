@@ -17,9 +17,10 @@ $pdo = db_conn();
 
 // ④ 夢を入れる（:dream_date と :body は、あとから中身を入れる「空席」）
 $stmt = $pdo->prepare(
-  'INSERT INTO dreams (dream_date, body, created_at)
-   VALUES (:dream_date, :body, now())'
+  'INSERT INTO dreams (user_id, dream_date, body, created_at)
+   VALUES (:user_id, :dream_date, :body, now())'
 );
+$stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->bindValue(':dream_date', $date, PDO::PARAM_STR);
 $stmt->bindValue(':body',       $body, PDO::PARAM_STR);
 $stmt->execute();

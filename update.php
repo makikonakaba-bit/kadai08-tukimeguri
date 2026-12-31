@@ -15,7 +15,9 @@ if ($id === 0 || $date === '' || $body === '') {
 
 // ③ その番号の夢だけを書きかえる
 $pdo = db_conn();
-$stmt = $pdo->prepare('UPDATE dreams SET dream_date = :dream_date, body = :body WHERE id = :id');
+$stmt = $pdo->prepare('UPDATE dreams SET dream_date = :dream_date, body = :body WHERE id = :id AND user_id = :user_id');
+$stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
+$stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->bindValue(':dream_date', $date, PDO::PARAM_STR);
 $stmt->bindValue(':body',       $body, PDO::PARAM_STR);
 $stmt->bindValue(':id',         $id,   PDO::PARAM_INT);

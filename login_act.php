@@ -17,4 +17,4 @@ if ($user === false || !password_verify($_POST['password'] ?? '', $user['passwor
 // 番号札を渡す
 session_regenerate_id(true);
 $_SESSION['user_id'] = $user['id'];
-echo h($user['name']) . 'さん、こんにちは';
+header('Location: index.php');

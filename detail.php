@@ -8,7 +8,8 @@ $id = (int)($_GET['id'] ?? 0);
 
 // ② その番号の夢を、1つだけ取り出す
 $pdo = db_conn();
-$stmt = $pdo->prepare('SELECT * FROM dreams WHERE id = :id');
+$stmt = $pdo->prepare('SELECT * FROM dreams WHERE id = :id AND user_id = :user_id');
+$stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
 $dream = $stmt->fetch(PDO::FETCH_ASSOC);
