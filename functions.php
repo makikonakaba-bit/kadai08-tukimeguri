@@ -4,6 +4,9 @@
 // 「今日」を日本の時間で数える
 date_default_timezone_set('Asia/Tokyo');
 
+// ログインの番号札に、このアプリだけの名前を付ける
+session_name('YUMERENSHU');
+
 // ① 文字を安全に画面に出す
 function h($string) {
   return htmlspecialchars((string)$string, ENT_QUOTES, 'UTF-8');

@@ -1,6 +1,11 @@
 <?php
 require_once 'functions.php';
 
+// 合言葉がちがうなら、ここで止める
+require 'config.php';
+if (!hash_equals($aikotoba, trim($_POST['aikotoba'] ?? ''))) {
+  exit('合言葉がちがいます。<a href="signup.php">もどる</a>');
+}
 // 受け取って、パスワードを読めない形に変える
 $name = trim($_POST['name'] ?? '');
 $hash = password_hash($_POST['password'] ?? '', PASSWORD_DEFAULT);
