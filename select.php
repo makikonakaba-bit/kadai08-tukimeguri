@@ -29,6 +29,7 @@ $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <?php page_top('夢を読み返す'); ?>
   <p><a href="index.php">夢を書く</a></p>
+  <p><a href="pattern.php">この巡りのパターン</a>　<a href="pattern.php?year=<?= date('Y') ?>">この1年のパターン</a></p>
   <p><a href="logout.php">ログアウト</a></p>
 
   <?php if ($dreams === []): ?>

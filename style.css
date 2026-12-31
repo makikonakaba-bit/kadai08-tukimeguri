@@ -114,3 +114,9 @@ article button {
   height: 84px;
   background: url(img/moonlight.webp) center / 100% 100%;
 }
+
+/* 書く欄と、書いた夢の文章：教科書体 */
+textarea, article h2 + p, article > p:only-child {
+  font-family: "Klee One", "YuKyokasho", "UD Digi Kyokasho N-R", serif;
+  font-size: 18px;
+}
