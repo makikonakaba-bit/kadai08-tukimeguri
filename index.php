@@ -16,7 +16,8 @@ $feelings = db_conn()->query('SELECT id, name FROM feelings ORDER BY id')->fetch
     <p>
       <label for="body">夢</label><br>
       <textarea id="body" name="body" rows="8" cols="40" required></textarea>
-      <button type="button" id="voice">声で書く</button>
+      <button type="button" id="voice">音声入力</button>
+      <span id="hearing"></span>
       <script src="voice.js" defer></script>
     </p>
     <p>夢の中の気持ち<br>
@@ -24,6 +25,6 @@ $feelings = db_conn()->query('SELECT id, name FROM feelings ORDER BY id')->fetch
         <label><input type="checkbox" name="feelings[]" value="<?= h($f['id']) ?>"><?= h($f['name']) ?></label>
       <?php endforeach; ?>
     </p>
-    <button type="submit">夢を残す</button>
+    <button type="submit">夢を保存</button>
   </form>
 <?php page_bottom(); ?>

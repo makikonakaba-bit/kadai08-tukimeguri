@@ -98,3 +98,8 @@ article button {
   background: none;
   border: 1px solid #557b9c;
 }
+
+/* 声で書く：聞いているあいだは、ふちが月の色に光る */
+#voice { color: #fcf1df; background: none; border: 1px solid #557b9c; }
+#voice.on { border-color: #fcf1df; box-shadow: 0 0 16px rgb(252 243 227 / .5); }
+#hearing { display: block; min-height: 1.8em; color: #c3d4e0; }

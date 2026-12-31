@@ -1,6 +1,7 @@
 // 声で書く：話した言葉を、夢の欄に入れる
 const button = document.getElementById('voice');
 const body   = document.getElementById('body');
+const hearing = document.getElementById('hearing');
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 if (Speech) {
@@ -14,14 +15,29 @@ if (Speech) {
     if (listening) mic.stop(); else mic.start();
   });
 
-  mic.onstart = function () { listening = true;  button.textContent = '止める'; };
-  mic.onend   = function () { listening = false; button.textContent = '声で書く'; };
+   mic.onstart = function () {
+    listening = true;
+    button.textContent = '止める';
+    button.classList.add('on');
+    hearing.textContent = '聞いています…';
+  };
+  mic.onend = function () {
+    listening = false;
+    button.textContent = '声で書く';
+    button.classList.remove('on');
+    hearing.textContent = '';
+  };
 
-  // 言葉が聞き取れたら、欄のうしろに足す
+  // 聞き取れた言葉を受け取る（話している途中の言葉も届く）
+  mic.interimResults = true;
   mic.onresult = function (e) {
+    let now = '';                                        // まだ途中の言葉
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      if (e.results[i].isFinal) body.value += e.results[i][0].transcript;
+      const text = e.results[i][0].transcript;
+      if (e.results[i].isFinal) body.value += text;      // 決まった言葉は、欄に入れる
+      else now += text;                                  // 途中の言葉は、下に見せるだけ
     }
+    hearing.textContent = now || '聞いています…';
   };
 
   mic.onerror = function (e) {
