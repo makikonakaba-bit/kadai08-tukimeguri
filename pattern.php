@@ -51,11 +51,11 @@ $stmt = $pdo->prepare(
   "SELECT d.*,
           GROUP_CONCAT(DISTINCT f.name ORDER BY f.id SEPARATOR '、') AS feelings,
           GROUP_CONCAT(DISTINCT n.name ORDER BY n.id SEPARATOR '、') AS needs
-   FROM dreams d
-   LEFT JOIN dream_feelings df ON df.dream_id = d.id
-   LEFT JOIN feelings f ON f.id = df.feeling_id
-   LEFT JOIN dream_needs dn ON dn.dream_id = d.id
-   LEFT JOIN needs n ON n.id = dn.need_id
+   FROM renshu_dreams d
+   LEFT JOIN renshu_dream_feelings df ON df.dream_id = d.id
+   LEFT JOIN renshu_feelings f ON f.id = df.feeling_id
+   LEFT JOIN renshu_dream_needs dn ON dn.dream_id = d.id
+   LEFT JOIN renshu_needs n ON n.id = dn.need_id
    WHERE d.user_id = :user_id AND d.dream_date >= :first AND d.dream_date < :next
    GROUP BY d.id
    ORDER BY d.dream_date, d.id"
@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
   if ($reply !== null) {
     // はじめてなら入れる、もうあれば新しいものに入れかえる
-    $stmt = $pdo->prepare('REPLACE INTO patterns (user_id, period, reading, created_at) VALUES (:user_id, :period, :reading, :now)');
+    $stmt = $pdo->prepare('REPLACE INTO renshu_patterns (user_id, period, reading, created_at) VALUES (:user_id, :period, :reading, :now)');
     $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
     $stmt->bindValue(':period', $kind . $number, PDO::PARAM_STR);
     $stmt->bindValue(':reading', $reply, PDO::PARAM_STR);
@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // ④ 残してあるパターンを取り出す
-$stmt = $pdo->prepare('SELECT * FROM patterns WHERE user_id = :user_id AND period = :period');
+$stmt = $pdo->prepare('SELECT * FROM renshu_patterns WHERE user_id = :user_id AND period = :period');
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->bindValue(':period', $kind . $number, PDO::PARAM_STR);
 $stmt->execute();

@@ -9,7 +9,7 @@ $id = (int)($_GET['id'] ?? 0);
 
 // ② その番号の夢を、1つだけ取り出す
 $pdo = db_conn();
-$stmt = $pdo->prepare('SELECT * FROM dreams WHERE id = :id AND user_id = :user_id');
+$stmt = $pdo->prepare('SELECT * FROM renshu_dreams WHERE id = :id AND user_id = :user_id');
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
@@ -21,15 +21,15 @@ if ($dream === false) {
   exit();
 }
 // 気持ちの一覧と、この夢に付いている気持ちの番号
-$feelings = $pdo->query('SELECT id, name FROM feelings ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
-$stmt = $pdo->prepare('SELECT feeling_id FROM dream_feelings WHERE dream_id = :id');
+$feelings = $pdo->query('SELECT id, name FROM renshu_feelings ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$stmt = $pdo->prepare('SELECT feeling_id FROM renshu_dream_feelings WHERE dream_id = :id');
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
 $checked = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
 // ニーズの一覧と、この夢に付いているニーズの番号
-$needs = $pdo->query('SELECT id, name FROM needs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
-$stmt = $pdo->prepare('SELECT need_id FROM dream_needs WHERE dream_id = :id');
+$needs = $pdo->query('SELECT id, name FROM renshu_needs ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$stmt = $pdo->prepare('SELECT need_id FROM renshu_dream_needs WHERE dream_id = :id');
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 $stmt->execute();
 $checked_needs = $stmt->fetchAll(PDO::FETCH_COLUMN);

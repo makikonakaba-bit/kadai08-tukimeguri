@@ -17,7 +17,7 @@ if ($name === '' || strlen($_POST['password'] ?? '') < 8) {
 
 // 名簿に入れる
 $pdo = db_conn();
-$stmt = $pdo->prepare('INSERT INTO users (name, password, created_at) VALUES (:name, :password, now())');
+$stmt = $pdo->prepare('INSERT INTO renshu_users (name, password, created_at) VALUES (:name, :password, now())');
 $stmt->bindValue(':name', $name, PDO::PARAM_STR);
 $stmt->bindValue(':password', $hash, PDO::PARAM_STR);
 try {

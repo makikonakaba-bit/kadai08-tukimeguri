@@ -4,7 +4,7 @@ session_start();
 
 // その名前の人を、名簿からさがす
 $pdo = db_conn();
-$stmt = $pdo->prepare('SELECT * FROM users WHERE name = :name');
+$stmt = $pdo->prepare('SELECT * FROM renshu_users WHERE name = :name');
 $stmt->bindValue(':name', trim($_POST['name'] ?? ''), PDO::PARAM_STR);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);

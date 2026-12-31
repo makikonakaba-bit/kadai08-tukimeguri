@@ -8,7 +8,7 @@ session_write_close();          // AIを待つあいだ、ほかの画面を止�
 
 // ① 自分の夢を1つ取り出す
 $pdo = db_conn();
-$stmt = $pdo->prepare('SELECT * FROM dreams WHERE id = :id AND user_id = :user_id');
+$stmt = $pdo->prepare('SELECT * FROM renshu_dreams WHERE id = :id AND user_id = :user_id');
 $stmt->bindValue(':id', (int)($_POST['id'] ?? $_GET['id'] ?? 0), PDO::PARAM_INT);
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->execute();
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $asks[] = ['question' => (string)$question, 'answer' => trim((string)($_POST['answer'][$i] ?? ''))];
     }
     // AIに頼む前に残す。このあと失敗しても、書いたものは消えない
-    $stmt = $pdo->prepare('UPDATE dreams SET asks = :asks WHERE id = :id');
+    $stmt = $pdo->prepare('UPDATE renshu_dreams SET asks = :asks WHERE id = :id');
     $stmt->bindValue(':asks', json_encode($asks, JSON_UNESCAPED_UNICODE), PDO::PARAM_STR);
     $stmt->bindValue(':id', $dream['id'], PDO::PARAM_INT);
     $stmt->execute();
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   // 返事が来たら残す
   if ($reply !== null) {
-    $stmt = $pdo->prepare('UPDATE dreams SET reading = :reading WHERE id = :id');
+    $stmt = $pdo->prepare('UPDATE renshu_dreams SET reading = :reading WHERE id = :id');
     $stmt->bindValue(':reading', $reply, PDO::PARAM_STR);
     $stmt->bindValue(':id', $dream['id'], PDO::PARAM_INT);
     $stmt->execute();

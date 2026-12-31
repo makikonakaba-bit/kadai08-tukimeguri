@@ -12,11 +12,11 @@ $stmt = $pdo->prepare(
    "SELECT d.*,
           GROUP_CONCAT(DISTINCT f.name ORDER BY f.id SEPARATOR '、') AS feelings,
           GROUP_CONCAT(DISTINCT n.name ORDER BY n.id SEPARATOR '、') AS needs
-   FROM dreams d
-   LEFT JOIN dream_feelings df ON df.dream_id = d.id
-   LEFT JOIN feelings f ON f.id = df.feeling_id
-   LEFT JOIN dream_needs dn ON dn.dream_id = d.id
-   LEFT JOIN needs n ON n.id = dn.need_id
+   FROM renshu_dreams d
+   LEFT JOIN renshu_dream_feelings df ON df.dream_id = d.id
+   LEFT JOIN renshu_feelings f ON f.id = df.feeling_id
+   LEFT JOIN renshu_dream_needs dn ON dn.dream_id = d.id
+   LEFT JOIN renshu_needs n ON n.id = dn.need_id
    WHERE d.user_id = :user_id
    GROUP BY d.id
    ORDER BY d.dream_date DESC, d.id DESC"

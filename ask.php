@@ -7,7 +7,7 @@ $user_id = require_login();
 session_write_close();
 
 // ① 自分の夢を1つ取り出す
-$stmt = db_conn()->prepare('SELECT * FROM dreams WHERE id = :id AND user_id = :user_id');
+$stmt = db_conn()->prepare('SELECT * FROM renshu_dreams WHERE id = :id AND user_id = :user_id');
 $stmt->bindValue(':id', (int)($_POST['id'] ?? 0), PDO::PARAM_INT);
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->execute();

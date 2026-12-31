@@ -2,7 +2,7 @@
 -- 新しい場所で動かすとき、phpMyAdmin で DB を選んでから、1回だけ実行する
 
 -- ① 会員の名簿
-CREATE TABLE users (
+CREATE TABLE renshu_users (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   name       VARCHAR(50)  NOT NULL UNIQUE,
   password   VARCHAR(255) NOT NULL,          -- 読めない形に変えたもの
@@ -10,7 +10,7 @@ CREATE TABLE users (
 ) DEFAULT CHARSET=utf8mb4;
 
 -- ② 夢
-CREATE TABLE dreams (
+CREATE TABLE renshu_dreams (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   user_id    INT      NOT NULL,              -- だれの夢か
   dream_date DATE     NOT NULL,              -- 目が覚めた日
@@ -22,43 +22,43 @@ CREATE TABLE dreams (
 ) DEFAULT CHARSET=utf8mb4;
 
 -- ③ 気持ちの一覧と、夢につなぐ表
-CREATE TABLE feelings (
+CREATE TABLE renshu_feelings (
   id   INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(20) NOT NULL UNIQUE
 ) DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO feelings (name) VALUES
+INSERT INTO renshu_feelings (name) VALUES
   ('うれしい'), ('ほっとする'), ('なつかしい'), ('ふしぎ'), ('わくわく'), ('さみしい'),
   ('かなしい'), ('不安'), ('こわい'), ('怒り'), ('焦り'), ('恥ずかしい');
 
-CREATE TABLE dream_feelings (
+CREATE TABLE renshu_dream_feelings (
   dream_id   INT NOT NULL,
   feeling_id INT NOT NULL,
   PRIMARY KEY (dream_id, feeling_id),
-  FOREIGN KEY (dream_id)   REFERENCES dreams(id) ON DELETE CASCADE,
-  FOREIGN KEY (feeling_id) REFERENCES feelings(id)
+  FOREIGN KEY (dream_id)   REFERENCES renshu_dreams(id) ON DELETE CASCADE,
+  FOREIGN KEY (feeling_id) REFERENCES renshu_feelings(id)
 ) DEFAULT CHARSET=utf8mb4;
 
 -- ④ 大切にしたかったこと（ニーズ）の一覧と、夢につなぐ表
-CREATE TABLE needs (
+CREATE TABLE renshu_needs (
   id   INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(20) NOT NULL UNIQUE
 ) DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO needs (name) VALUES
+INSERT INTO renshu_needs (name) VALUES
   ('安心'), ('つながり'), ('愛情'), ('信頼'), ('わかってもらうこと'), ('自由'),
   ('休むこと'), ('遊び'), ('成長'), ('表現すること'), ('役に立つこと'), ('自分らしさ');
 
-CREATE TABLE dream_needs (
+CREATE TABLE renshu_dream_needs (
   dream_id INT NOT NULL,
   need_id  INT NOT NULL,
   PRIMARY KEY (dream_id, need_id),
-  FOREIGN KEY (dream_id) REFERENCES dreams(id) ON DELETE CASCADE,
-  FOREIGN KEY (need_id)  REFERENCES needs(id)
+  FOREIGN KEY (dream_id) REFERENCES renshu_dreams(id) ON DELETE CASCADE,
+  FOREIGN KEY (need_id)  REFERENCES renshu_needs(id)
 ) DEFAULT CHARSET=utf8mb4;
 
 -- ⑤ 巡りや1年のパターン
-CREATE TABLE patterns (
+CREATE TABLE renshu_patterns (
   user_id    INT         NOT NULL,
   period     VARCHAR(20) NOT NULL,           -- 「cycle0」や「year2026」
   reading    TEXT        NOT NULL,           -- AIが読んだパターン
