@@ -103,3 +103,14 @@ article button {
 #voice { color: #fcf1df; background: none; border: 1px solid #557b9c; }
 #voice.on { border-color: #fcf1df; box-shadow: 0 0 16px rgb(252 243 227 / .5); }
 #hearing { display: block; min-height: 1.8em; color: #c3d4e0; }
+
+/* 月の影：海に映る光 */
+.sky::after {
+  content: "";
+  position: absolute;
+  right: max(-24px, calc(50vw - 360px));
+  bottom: 0;
+  width: 240px;
+  height: 84px;
+  background: url(img/moonlight.webp) center / 100% 100%;
+}
