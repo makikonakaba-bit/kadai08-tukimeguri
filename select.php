@@ -38,10 +38,10 @@ $dreams = $stmt->fetchAll(PDO::FETCH_ASSOC);
       <p><?= nl2br(h($dream['body'])) ?></p>
             <p>気持ち：<?= h($dream['feelings'] ?? 'なし') ?></p>
             <p><a href="detail.php?id=<?= h($dream['id']) ?>">直す</a></p>
-          <form method="POST" action="delete.php" onsubmit="return confirm('この夢を消しますか？')">
-        　  <input type="hidden" name="id" value="<?= h($dream['id']) ?>">　
-            <button type="submit">消す</button>
-      　　</form>
+      <form method="POST" action="delete.php" onsubmit="return confirm('この夢を消しますか？')">
+        <input type="hidden" name="id" value="<?= h($dream['id']) ?>">
+        <button type="submit">消す</button>
+      </form>
     </article>
   <?php endforeach; ?>
 <?php page_bottom(); ?>

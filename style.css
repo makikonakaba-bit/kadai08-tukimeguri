@@ -66,3 +66,35 @@ body { overflow-x: clip; }
   box-shadow: 0 0 60px rgb(252 243 227 / .2);
 }
 .moon > circle { fill: rgb(16 38 70 / .4); }
+
+/* 気持ち：押すと光る丸いボタン */
+label:has([type="checkbox"]) {
+  display: inline-block;
+  margin: 4px 2px;
+  padding: 6px 16px;
+  border: 1px solid #557b9c;
+  border-radius: 22px;
+  cursor: pointer;
+}
+label:has(:checked) {
+  background: #fcf1df;
+  color: #0f2338;
+  font-weight: bold;
+}
+[type="checkbox"] { position: absolute; opacity: 0; }
+label:has(:focus-visible) { outline: 3px solid #fcf1df; outline-offset: 2px; }
+
+/* 一覧：夢1つ分 */
+article {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: #1b3853;
+  border-radius: 20px;
+}
+article h2 { margin: 0; font-size: 18px; color: #fcf1df; }
+article button {
+  padding: 4px 16px;
+  color: #c3d4e0;
+  background: none;
+  border: 1px solid #557b9c;
+}
