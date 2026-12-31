@@ -33,7 +33,7 @@ if (Speech) {
   mic.onresult = function (e) {
     let now = '';                                        // まだ途中の言葉
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      const text = e.results[i][0].transcript;
+          const text = e.results[i][0].transcript.replace(/(?<![A-Za-z0-9])\s+|\s+(?![A-Za-z0-9])/g, '');
       if (e.results[i].isFinal) body.value += text;      // 決まった言葉は、欄に入れる
       else now += text;                                  // 途中の言葉は、下に見せるだけ
     }
