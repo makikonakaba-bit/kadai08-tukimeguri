@@ -140,3 +140,52 @@ details + p { margin-top: 36px; }
 .words details[open] { grid-column: 1 / -1; }
 .words + button { margin-top: 24px; }
 .words + p { margin-top: 36px; }
+
+/* ===== 余白と文字 ===== */
+
+/* ① 見出しと、空の広さ */
+body {
+  padding: 24px 24px 96px;
+  line-height: 1.9;
+  line-break: strict;
+}
+p { word-break: auto-phrase; text-wrap: pretty; }
+.sky {
+  min-height: 360px;
+  margin-bottom: 56px;
+  padding: 56px max(24px, calc(50vw - 320px));
+}
+.moon { top: 44px; right: max(24px, calc(50vw - 320px)); width: 160px; }
+.brand { font-size: 36px; line-height: 1.45; letter-spacing: .06em; }
+.brand + p { font-size: 14px; letter-spacing: .1em; }
+h1 {
+  margin: 0 0 32px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.5;
+  letter-spacing: .08em;
+}
+a { text-decoration-color: #557b9c; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+
+/* ② 夢の一覧：夢の文章を主役に、ほかは小さく静かに */
+article { margin-top: 40px; padding: 32px clamp(24px, 5vw, 40px); }
+article h2 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: .08em;
+}
+article p { margin: 4px 0; font-size: 14px; color: #c3d4e0; }
+article h2 + p, article > p:only-child {
+  margin: 12px 0 28px;
+  font-size: 19px;
+  line-height: 2.1;
+  color: #f8f4ee;
+}
+article > p:only-child { margin: 0; }
+article p:has(> a), article form { display: inline-block; margin: 20px 20px 0 0; }
+article p > a { display: inline-block; padding: 6px 0; }
+article button { padding: 6px 16px; font-size: 14px; }
+article form[action="delete.php"] button { padding: 6px 0; border: 0; }
